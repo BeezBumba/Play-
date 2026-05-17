@@ -45,8 +45,34 @@ span.version {
   font-size: smaller;
 }
 
+.perf-panel {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-left: 12px;
+}
+
 span.stats {
-  float: right;
+  font-weight: 700;
+}
+
+span.frametime {
+  color: #444;
+  font-size: 0.9rem;
+}
+
+.frametime-graph {
+  width: 220px;
+  height: 42px;
+  border: 1px solid #bfc7cf;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #f8fafc 0%, #edf2f7 100%);
+}
+
+.frametime-graph polyline {
+  stroke: #1d4ed8;
+  stroke-width: 1.4;
 }
 
 canvas {
