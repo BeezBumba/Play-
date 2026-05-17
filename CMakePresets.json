@@ -186,6 +186,82 @@
                 "WASM",
                 "NINJA"
             ]
+        },
+        {
+            "name": "wasm-ninja-balanced",
+            "inherits": [
+                "wasm-ninja"
+            ],
+            "cacheVariables": {
+                "PLAY_WASM_ALLOW_MEMORY_GROWTH": {
+                    "type": "BOOL",
+                    "value": "ON"
+                },
+                "PLAY_WASM_PTHREAD_POOL_SIZE": {
+                    "type": "STRING",
+                    "value": "2"
+                },
+                "PLAY_WASM_EE_TICK_STEP": {
+                    "type": "STRING",
+                    "value": "9600"
+                }
+            }
+        },
+        {
+            "name": "wasm-ninja-throughput",
+            "inherits": [
+                "wasm-ninja"
+            ],
+            "cacheVariables": {
+                "PLAY_WASM_ALLOW_MEMORY_GROWTH": {
+                    "type": "BOOL",
+                    "value": "OFF"
+                },
+                "PLAY_WASM_PTHREAD_POOL_SIZE": {
+                    "type": "STRING",
+                    "value": "4"
+                },
+                "PLAY_WASM_EE_TICK_STEP": {
+                    "type": "STRING",
+                    "value": "14400"
+                }
+            }
+        },
+        {
+            "name": "wasm-ninja-q7200",
+            "inherits": [
+                "wasm-ninja-throughput"
+            ],
+            "cacheVariables": {
+                "PLAY_WASM_EE_TICK_STEP": {
+                    "type": "STRING",
+                    "value": "7200"
+                }
+            }
+        },
+        {
+            "name": "wasm-ninja-q9600",
+            "inherits": [
+                "wasm-ninja-throughput"
+            ],
+            "cacheVariables": {
+                "PLAY_WASM_EE_TICK_STEP": {
+                    "type": "STRING",
+                    "value": "9600"
+                }
+            }
+        },
+        {
+            "name": "wasm-ninja-q14400",
+            "inherits": [
+                "wasm-ninja-throughput"
+            ],
+            "cacheVariables": {
+                "PLAY_WASM_EE_TICK_STEP": {
+                    "type": "STRING",
+                    "value": "14400"
+                }
+            }
         }
     ],
     "buildPresets": [
@@ -218,6 +294,56 @@
         {
             "name": "wasm-ninja-release",
             "configurePreset": "wasm-ninja",
+            "configuration": "Release",
+            "targets": [
+                "Play",
+                "PsfPlayer",
+                "CodeGenTestSuite"
+            ]
+        },
+        {
+            "name": "wasm-ninja-balanced-release",
+            "configurePreset": "wasm-ninja-balanced",
+            "configuration": "Release",
+            "targets": [
+                "Play",
+                "PsfPlayer",
+                "CodeGenTestSuite"
+            ]
+        },
+        {
+            "name": "wasm-ninja-throughput-release",
+            "configurePreset": "wasm-ninja-throughput",
+            "configuration": "Release",
+            "targets": [
+                "Play",
+                "PsfPlayer",
+                "CodeGenTestSuite"
+            ]
+        },
+        {
+            "name": "wasm-ninja-q7200-release",
+            "configurePreset": "wasm-ninja-q7200",
+            "configuration": "Release",
+            "targets": [
+                "Play",
+                "PsfPlayer",
+                "CodeGenTestSuite"
+            ]
+        },
+        {
+            "name": "wasm-ninja-q9600-release",
+            "configurePreset": "wasm-ninja-q9600",
+            "configuration": "Release",
+            "targets": [
+                "Play",
+                "PsfPlayer",
+                "CodeGenTestSuite"
+            ]
+        },
+        {
+            "name": "wasm-ninja-q14400-release",
+            "configurePreset": "wasm-ninja-q14400",
             "configuration": "Release",
             "targets": [
                 "Play",

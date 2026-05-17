@@ -168,7 +168,14 @@ private:
 	int64 m_spuUpdateTicksTotal = 0;
 	int m_eeExecutionTicks = 0;
 	int m_iopExecutionTicks = 0;
+	#ifdef __EMSCRIPTEN__
+	#ifndef PLAY_WASM_EE_TICK_STEP
+	#define PLAY_WASM_EE_TICK_STEP 9600
+	#endif
+	static const int m_eeTickStep = PLAY_WASM_EE_TICK_STEP;
+	#else
 	static const int m_eeTickStep = 4800;
+	#endif
 	int m_iopTickStep = 0;
 	CFrameLimiter m_frameLimiter;
 

@@ -14,7 +14,7 @@ function Stats() {
     return () => {
       clearInterval(timer);
     };
-  }, [stats]);
+  }, []);
   return (
     <span className="stats">{stats.fps} f/s</span>
   )
